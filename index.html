@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brewed & Co. — Coffee Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ============================================================
+       🎨 EASY EDIT ZONE — Change colors, fonts, and content here
+       ============================================================ */
+    :root {
+      --color-bg:        #1a1208;   /* Main dark background */
+      --color-surface:   #261b0e;   /* Card/section background */
+      --color-accent:    #d4933a;   /* Gold accent color */
+      --color-accent2:   #c0604a;   /* Warm red accent */
+      --color-text:      #f0e8d8;   /* Main text */
+      --color-muted:     #9e8a6e;   /* Subtle text */
+      --color-border:    #3d2e1a;   /* Borders */
+
+      --font-display:    'Playfair Display', serif;
+      --font-body:       'DM Sans', sans-serif;
+
+      --radius:          12px;
+      --transition:      0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ============================================================
+       🏪 SHOP INFO — Edit your shop details here
+       ============================================================ */
+    /* See the HTML sections below for text content edits */
+
+    /* ============================================================
+       BASE STYLES
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 6%;
+      background: rgba(26, 18, 8, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--color-border);
+      transition: var(--transition);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--color-accent);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--color-accent); }
+
+    .nav-cta {
+      background: var(--color-accent);
+      color: var(--color-bg) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 99px;
+      font-weight: 500 !important;
+      font-size: 0.82rem !important;
+      letter-spacing: 0.1em;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+
+    .nav-cta:hover {
+      background: #e8a84a !important;
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* 🖼️ HERO IMAGE — Replace this URL with your own image */
+      background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.35);
+      transform: scale(1.05);
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.12); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26,18,8,0.7) 0%, rgba(212,147,58,0.08) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 6%;
+      max-width: 760px;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+      padding: 0.3rem 0.9rem;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--color-muted);
+      max-width: 480px;
+      margin-bottom: 2.2rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 2rem;
+      border-radius: 99px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: var(--color-bg);
+    }
+
+    .btn-primary:hover {
+      background: #e8a84a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(212,147,58,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--color-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ============================================================
+       SECTION SHARED
+       ============================================================ */
+    section { padding: 7rem 6%; }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-sub {
+      color: var(--color-muted);
+      font-size: 1rem;
+      max-width: 480px;
+    }
+
+    /* ============================================================
+       ABOUT
+       ============================================================ */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-images {
+      position: relative;
+      height: 540px;
+    }
+
+    .about-img-main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 75%;
+      height: 80%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+
+    .about-img-accent {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 55%;
+      height: 55%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 4px solid var(--color-bg);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+
+    /* 🖼️ ABOUT IMAGES — Replace URLs below */
+    .about-img-main  { background: url('https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80') center/cover; }
+    .about-img-accent{ background: url('https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=600&q=80') center/cover; }
+
+    .about-badge {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 110px; height: 110px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--font-display);
+      color: var(--color-bg);
+      box-shadow: 0 0 0 6px var(--color-bg);
+      z-index: 3;
+    }
+
+    .about-badge span:first-child {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .about-badge span:last-child {
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .about-text .section-sub { margin-bottom: 2rem; }
+
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--color-accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       MENU
+       ============================================================ */
+    #menu { background: var(--color-surface); }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .menu-header .section-sub { margin: 0 auto; }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 0.5rem 1.4rem;
+      border-radius: 99px;
+      border: 1px solid var(--color-border);
+      background: transparent;
+      color: var(--color-muted);
+      font-family: var(--font-body);
+      font-size: 0.83rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .tab.active, .tab:hover {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: var(--color-bg);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--color-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .menu-img {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .menu-img img {
+      transition: transform 0.6s ease;
+    }
+
+    .menu-card:hover .menu-img img { transform: scale(1.08); }
+
+    .menu-info {
+      padding: 1.2rem 1.4rem 1.5rem;
+    }
+
+    .menu-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .menu-desc {
+      font-size: 0.83rem;
+      color: var(--color-muted);
+      margin-bottom: 1rem;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-price {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--color-accent);
+    }
+
+    .menu-tag-badge {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 99px;
+      background: rgba(212,147,58,0.15);
+      color: var(--color-accent);
+      border: 1px solid rgba(212,147,58,0.3);
+    }
+
+    /* ============================================================
+       GALLERY
+       ============================================================ */
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item:first-child  { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+
+    .gallery-item img { transition: transform 0.6s ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    /* 🖼️ GALLERY IMAGES — Replace src URLs below in the HTML */
+
+    /* ============================================================
+       TESTIMONIALS
+       ============================================================ */
+    #testimonials { background: var(--color-surface); text-align: center; }
+
+    .testimonials-header { margin-bottom: 3rem; }
+    .testimonials-header .section-sub { margin: 0 auto; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      text-align: left;
+    }
+
+    .testi-card {
+      background: var(--color-bg);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid var(--color-border);
+    }
+
+    .testi-stars { color: var(--color-accent); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .testi-text {
+      font-style: italic;
+      color: var(--color-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .testi-author { display: flex; align-items: center; gap: 0.9rem; }
+
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--color-border);
+    }
+
+    .testi-name { font-weight: 500; font-size: 0.9rem; }
+    .testi-role { font-size: 0.75rem; color: var(--color-muted); }
+
+    /* ============================================================
+       VISIT / HOURS
+       ============================================================ */
+    .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .visit-map {
+      height: 420px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      /* 🖼️ MAP IMAGE — Replace with a real map embed or image */
+      background: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80') center/cover;
+    }
+
+    .hours-list { list-style: none; margin: 1.5rem 0 2rem; }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.9rem;
+    }
+
+    .hours-list li span:first-child { color: var(--color-muted); }
+    .hours-list li span:last-child  { font-weight: 500; }
+
+    .contact-info { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .contact-info a {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      transition: color var(--transition);
+    }
+
+    .contact-info a:hover { color: var(--color-accent); }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      padding: 3rem 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: var(--color-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--color-accent); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 900px) {
+      .about  { grid-template-columns: 1fr; }
+      .visit  { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+      .gallery-item:nth-child(4){ grid-column: span 2; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; }
+      section { padding: 5rem 5%; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child,
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       🧭 NAVBAR — Edit shop name and nav links here
+       ============================================================ -->
+  <nav>
+    <div class="nav-logo">Brewed &amp; Co.</div><!-- ✏️ Shop name -->
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+      <li><a href="#visit" class="nav-cta">Order Now</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- ============================================================
+       🌟 HERO — Edit headline, subtext, button labels
+       ============================================================ -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div><!-- 🖼️ Background set via CSS above -->
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Est. 2018 · Artisan Coffee</span><!-- ✏️ Tagline -->
+      <h1>Where Every Cup<br>Tells a <em>Story</em></h1><!-- ✏️ Headline -->
+      <p>Crafted with passion, served with warmth. From farm-to-cup specialty beans to handcrafted pastries — your perfect moment awaits.</p><!-- ✏️ Description -->
+      <div class="btn-group">
+        <a href="#menu" class="btn btn-primary">Explore Our Menu</a><!-- ✏️ Button text -->
+        <a href="#about" class="btn btn-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <span>↓</span>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       📖 ABOUT — Edit story text, stats, images (in CSS above)
+       ============================================================ -->
+  <section id="about">
+    <div class="about">
+      <div class="about-images">
+        <div class="about-img-main"></div><!-- 🖼️ Set in CSS above -->
+        <div class="about-img-accent"></div><!-- 🖼️ Set in CSS above -->
+        <div class="about-badge">
+          <span>7+</span><!-- ✏️ Years number -->
+          <span>Years<br>of Craft</span><!-- ✏️ Badge label -->
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p class="section-tag">Our Story</p><!-- ✏️ Section label -->
+        <h2 class="section-title">More Than Just<br>a Cup of Coffee</h2><!-- ✏️ Title -->
+        <p class="section-sub">
+          Born from a love of exceptional coffee and a dream of community, Brewed &amp; Co. has been
+          the neighborhood's favorite corner since 2018. We source single-origin beans from small farms
+          across Ethiopia, Colombia, and Sumatra.
+        </p><!-- ✏️ Story paragraph -->
+        <br>
+        <p class="section-sub">
+          Every drink is handcrafted by our team of passionate baristas who believe that great coffee
+          is both art and science — and that the right cup can turn an ordinary morning into something special.
+        </p><!-- ✏️ Second paragraph -->
+        <div class="about-stats">
+          <div>
+            <div class="stat-num">25+</div><!-- ✏️ Stat -->
+            <div class="stat-label">Menu Items</div>
+          </div>
+          <div>
+            <div class="stat-num">500+</div><!-- ✏️ Stat -->
+            <div class="stat-label">Happy Customers Daily</div>
+          </div>
+          <div>
+            <div class="stat-num">8</div><!-- ✏️ Stat -->
+            <div class="stat-label">Coffee Origins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ☕ MENU — Edit items: name, description, price, image, badge
+       ============================================================ -->
+  <section id="menu">
+    <div class="menu-header">
+      <p class="section-tag">What We Serve</p>
+      <h2 class="section-title">Our Menu</h2>
+      <p class="section-sub">From classic espresso to seasonal specials — something for every craving.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab active">All</button><!-- ✏️ Add/remove tabs as needed -->
+      <button class="tab">Coffee</button>
+      <button class="tab">Cold Drinks</button>
+      <button class="tab">Pastries</button>
+    </div>
+
+    <div class="menu-grid">
+
+      <!-- ✏️ MENU CARD — Copy and paste this block to add more items -->
+      <div class="menu-card">
+        <div class="menu-img">
+          <!-- 🖼️ Replace src with your image URL -->
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Signature Latte"/>
+        </div>
+        <div class="menu-info">
+          <h3 class="menu-name">Signature Latte</h3><!-- ✏️ Item name -->
+          <p class="menu-desc">Double shot espresso with velvety steamed milk and a hint of vanilla.</p><!-- ✏️ Description -->
+          <div class="menu-footer">
+            <span class="menu-price">₱180</span><!-- ✏️ Price -->
+            <span class="menu-tag-badge">Bestseller</span><!-- ✏️ Badge or remove -->
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Iced Caramel Macchiato"/>
+        </div>
+        <div class="menu-info">
+          <h3 class="menu-name">Iced Caramel Macchiato</h3>
+          <p class="menu-desc">Cold milk, vanilla syrup, espresso, drizzled with caramel sauce.</p>
+          <div class="menu-footer">
+            <span class="menu-price">₱195</span>
+            <span class="menu-tag-badge">Popular</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=600&q=80" alt="Cold Brew"/>
+        </div>
+        <div class="menu-info">
+          <h3 class="menu-name">Cold Brew</h3>
+          <p class="menu-desc">Steeped 20 hours. Smooth, bold, and refreshing with natural sweetness.</p>
+          <div class="menu-footer">
+            <span class="menu-price">₱175</span>
+            <span class="menu-tag-badge">New</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://i.imgur.com/uvnSPKu.jpeg" alt="Butter Croissant"/>
+        </div>
+        <div class="menu-info">
+          <h3 class="menu-name">Butter Croissant</h3>
+          <p class="menu-desc">Golden, flaky, freshly baked croissant. Best paired with your morning cup.</p>
+          <div class="menu-footer">
+            <span class="menu-price">₱95</span>
+            <span class="menu-tag-badge">Pastry</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://i.imgur.com/7wrN9in.jpeg" alt="Matcha Latte"/>
+        </div>
+        <div class="menu-info">
+          <h3 class="menu-name">Matcha Latte</h3>
+          <p class="menu-desc">Ceremonial-grade matcha whisked smooth with creamy oat milk.</p>
+          <div class="menu-footer">
+            <span class="menu-price">₱190</span>
+            <span class="menu-tag-badge">Non-Coffee</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-img">
+          <img src="https://i.imgur.com/EGMLC5V.jpeg" alt="Espresso Brownie"/>
+        </div>
+        <div class="menu-info">
+          <h3 class="menu-name">Espresso Brownie</h3>
+          <p class="menu-desc">Rich dark chocolate brownie with a shot of espresso baked in.</p>
+          <div class="menu-footer">
+            <span class="menu-price">₱110</span>
+            <span class="menu-tag-badge">Pastry</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end .menu-grid -->
+  </section>
+
+
+  <!-- ============================================================
+       📸 GALLERY — Replace image src URLs
+       ============================================================ -->
+  <section id="gallery">
+    <div class="gallery-header">
+      <p class="section-tag">Atmosphere</p>
+      <h2 class="section-title">Come As You Are</h2>
+    </div>
+    <div class="gallery-grid">
+      <!-- 🖼️ Replace each src URL with your own image -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80" alt="Coffee Shop Interior"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80" alt="Barista"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Coffee Beans"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80" alt="Coffee Cup"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1472653431158-6364773b2a56?w=600&q=80" alt="Latte Art"/>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       💬 TESTIMONIALS — Edit customer reviews
+       ============================================================ -->
+  <section id="testimonials">
+    <div class="testimonials-header">
+      <p class="section-tag">What People Say</p>
+      <h2 class="section-title">Our Regulars Love Us</h2>
+      <p class="section-sub">Real words from real coffee lovers who keep coming back.</p>
+    </div>
+
+    <div class="testi-grid">
+
+      <!-- ✏️ TESTIMONIAL CARD — Copy to add more -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Best latte I've had in the city. The space is cozy, the staff is warm, and the coffee is consistently outstanding. It's my daily ritual now."</p><!-- ✏️ Review text -->
+        <div class="testi-author">
+          <div class="testi-avatar">
+            <!-- 🖼️ Replace src with customer photo or remove img tag -->
+            <img src="https://i.pravatar.cc/80?img=10" alt="Anna"/>
+          </div>
+          <div>
+            <div class="testi-name">Anna Reyes</div><!-- ✏️ Customer name -->
+            <div class="testi-role">Graphic Designer</div><!-- ✏️ Role / location -->
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Discovered this place last month and haven't stopped going. The cold brew is liquid gold and the brownies are unreal. Highly recommend!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">
+            <img src="https://i.pravatar.cc/80?img=32" alt="Marco"/>
+          </div>
+          <div>
+            <div class="testi-name">Marco Santos</div>
+            <div class="testi-role">Software Engineer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Perfect study spot. The ambiance is relaxed, wifi is great, and they never rush you out. The matcha latte is my go-to every single time."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">
+            <img src="https://i.pravatar.cc/80?img=47" alt="Lea"/>
+          </div>
+          <div>
+            <div class="testi-name">Lea Mendoza</div>
+            <div class="testi-role">College Student</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       📍 VISIT US — Edit address, hours, contact info
+       ============================================================ -->
+  <section id="visit">
+    <div class="visit">
+      <div class="visit-map"></div><!-- 🖼️ Map image set in CSS; or swap for <iframe> Google Maps embed -->
+
+      <div class="visit-info">
+        <p class="section-tag">Find Us</p>
+        <h2 class="section-title">Visit Our Shop</h2>
+        <p class="section-sub">We'd love to see you. Drop in, stay a while, and let us make your day a little better.</p>
+
+        <ul class="hours-list">
+          <!-- ✏️ Edit days and hours below -->
+          <li><span>Monday – Friday</span><span>7:00 AM – 9:00 PM</span></li>
+          <li><span>Saturday</span><span>8:00 AM – 10:00 PM</span></li>
+          <li><span>Sunday</span><span>9:00 AM – 8:00 PM</span></li>
+          <li><span>Holidays</span><span>10:00 AM – 6:00 PM</span></li>
+        </ul>
+
+        <div class="contact-info">
+          <!-- ✏️ Edit address, phone, email, Instagram -->
+          <a href="#">📍 123 Brew Street, Makati City, Metro Manila</a>
+          <a href="tel:+6391234567890">📞 +63 912 345 6789</a>
+          <a href="mailto:hello@brewedandco.ph">✉️ hello@brewedandco.ph</a>
+          <a href="#">📸 @brewedandco</a>
+        </div>
+
+        <br>
+        <a href="#" class="btn btn-primary">Get Directions</a><!-- ✏️ Link to Google Maps or wherever -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       🦶 FOOTER — Edit copyright and links
+       ============================================================ -->
+  <footer>
+    <div class="footer-logo">Brewed &amp; Co.</div><!-- ✏️ Shop name -->
+    <ul class="footer-links">
+      <li><a href="#">Menu</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Gallery</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Brewed &amp; Co. All rights reserved.</p><!-- ✏️ Year & name -->
+  </footer>
+
+  <!-- ============================================================
+       ⚙️ TAB FILTER SCRIPT — No need to edit
+       ============================================================ -->
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
